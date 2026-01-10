@@ -3,111 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <title>로또 번호 5세트 추천</title>
-  <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f6fb;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-
-    .container {
-      background: white;
-      padding: 40px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-      width: 420px;
-    }
-
-    button {
-      padding: 12px 24px;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      background-color: #4f46e5;
-      color: white;
-      cursor: pointer;
-      margin-bottom: 25px;
-    }
-
-    button:hover {
-      background-color: #4338ca;
-    }
-
-    .set {
-      margin-bottom: 20px;
-    }
-
-    .numbers {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .ball {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #fde68a;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: bold;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
+    <div class="theme-switcher">
+      <input type="checkbox" id="theme-toggle">
+      <label for="theme-toggle">Dark Mode</label>
+    </div>
     <h1>🎰 로또 번호 추천 (5세트)</h1>
-    <button onclick="generateLottoSets()">번호 추천받기</button>
+    <button id="generate">번호 추천받기</button>
 
     <div id="lottoContainer"></div>
   </div>
 
-  <script>
-    function generateLottoSet() {
-      const numbers = new Set();
-
-      while (numbers.size < 6) {
-        const random = Math.floor(Math.random() * 45) + 1;
-        numbers.add(random);
-      }
-
-      return [...numbers].sort((a, b) => a - b);
-    }
-
-    function generateLottoSets() {
-      const container = document.getElementById("lottoContainer");
-      container.innerHTML = "";
-
-      for (let i = 1; i <= 5; i++) {
-        const setDiv = document.createElement("div");
-        setDiv.className = "set";
-
-        const title = document.createElement("h3");
-        title.textContent = `세트 ${i}`;
-
-        const numbersDiv = document.createElement("div");
-        numbersDiv.className = "numbers";
-
-        const lottoNumbers = generateLottoSet();
-
-        lottoNumbers.forEach(num => {
-          const ball = document.createElement("div");
-          ball.className = "ball";
-          ball.textContent = num;
-          numbersDiv.appendChild(ball);
-        });
-
-        setDiv.appendChild(title);
-        setDiv.appendChild(numbersDiv);
-        container.appendChild(setDiv);
-      }
-    }
-  </script>
+  <script src="main.js"></script>
 </body>
 </html>
