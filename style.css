@@ -100,3 +100,59 @@ button:hover {
   align-items: center;
   font-weight: bold;
 }
+
+.partnership-form {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--text-color);
+}
+
+.partnership-form h2 {
+    color: var(--h1-color);
+    margin-bottom: 20px;
+}
+
+.partnership-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.partnership-form label {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.partnership-form input[type="text"],
+.partnership-form input[type="email"],
+.partnership-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: var(--container-background);
+    color: var(--text-color);
+}
+
+.partnership-form input[type="text"]:focus,
+.partnership-form input[type="email"]:focus,
+.partnership-form textarea:focus {
+    border-color: var(--button-background);
+    outline: none;
+}
+
+.partnership-form button[type="submit"] {
+    background-color: var(--button-background);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.partnership-form button[type="submit"]:hover {
+    background-color: var(--button-hover-background);
+}
